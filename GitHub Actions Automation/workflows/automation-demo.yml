@@ -1,0 +1,40 @@
+name: Ручний і запланований запуск
+run-name: "Запуск: ${{ inputs.name || 'за розкладом' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ім’я для привітання; значення Executer пропустить цей крок"
+        required: true
+        default: "Executer"
+        type: string
+  schedule:
+    - cron: "30 9 * * 1"
+      timezone: "Europe/Kyiv"
+
+permissions:
+  contents: read
+
+jobs:
+  greeting:
+    name: Привітання з умовним кроком
+    runs-on: ubuntu-latest
+    steps:
+      - name: Привітати користувача
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.name != 'Executer' }}
+        env:
+          NAME_TO_GREET: ${{ inputs.name || 'автоматизований запуск' }}
+        run: echo "Вітаю, ${NAME_TO_GREET}!"
+
+      - name: Пояснити пропуск кроку
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.name == 'Executer' }}
+        run: echo "Використано стандартне значення Executer, тому привітання пропущено."
+
+  second-job:
+    name: Друге завдання
+    needs: greeting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Показати результат другого завдання
+        run: echo "Друге завдання workflow успішно виконано."

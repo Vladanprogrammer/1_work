@@ -1,0 +1,44 @@
+name: Перевірка Python-застосунку
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "General Testing and Unit Testing/**"
+      - "Integration Testing/**"
+      - ".github/workflows/python-application.yml"
+  pull_request:
+    paths:
+      - "General Testing and Unit Testing/**"
+      - "Integration Testing/**"
+      - ".github/workflows/python-application.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-checks:
+    name: Запуск прикладу та інтеграційних тестів
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати файли репозиторію
+        uses: actions/checkout@v7
+
+      - name: Налаштувати Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: "Integration Testing/requirements.txt"
+
+      - name: Запустити код із попередньої роботи
+        run: python "General Testing and Unit Testing/src/demo.py"
+
+      - name: Встановити залежності інтеграційних тестів
+        run: python -m pip install -r requirements.txt
+        working-directory: "Integration Testing"
+
+      - name: Запустити інтеграційні тести
+        run: python -m pytest -v
+        working-directory: "Integration Testing"
