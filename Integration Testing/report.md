@@ -54,12 +54,11 @@ The malformed-file test starts with invalid JSON and calls the export function. 
 
 #### Screenshots
 
-The report needs two genuine screenshots from the local run:
+![Pytest integration suite](./screenshots/01-pytest-suite.png)
 
-1. `screenshots/01-pytest-suite.png` — the full pytest output ending in `12 passed`.
-2. `screenshots/02-integration-checks.png` — the persistence test showing its HTTP response, SQLite row, and JSON export assertions.
+The second screenshot is still needed:
 
-These images will be embedded here after the screenshots are supplied.
+- `screenshots/02-integration-checks.png` — the persistence test showing its HTTP response, SQLite row, and JSON export assertions.
 
 ### Conclusion
 
