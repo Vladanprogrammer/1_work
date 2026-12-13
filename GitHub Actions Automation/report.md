@@ -45,7 +45,6 @@
 Додано **3 із 6** потрібних скриншотів. Ще потрібно додати:
 
 - `screenshots/01-badges.png` — головна сторінка репозиторію, де видно обидва badges у README;
-- `screenshots/03-python-workflow.png` — успішний запуск Python workflow з виконаними кроками;
 - `screenshots/04-default-input.png` — деталі запуску зі значенням `Executer`, де видно пропущений крок привітання;
 - `screenshots/06-scheduled-run.png` — успішний запуск із подією `schedule`.
 
