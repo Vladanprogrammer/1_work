@@ -36,12 +36,16 @@
 
 ### Скріншоти
 
-1. `screenshots/01-badges.png` — головна сторінка репозиторію з двома badges.
-2. `screenshots/02-workflows-list.png` — список двох workflow у вкладці **Actions**.
-3. `screenshots/03-python-workflow.png` — успішний запуск Python workflow.
-4. `screenshots/04-default-input.png` — запуск зі стандартним параметром і пропущеним кроком.
-5. `screenshots/05-custom-input.png` — запуск з іншим ім’ям і виконаним кроком.
-6. `screenshots/06-scheduled-run.png` — запуск за розкладом.
+![Список workflow та ручних запусків у GitHub Actions](./screenshots/02-workflows-list.png)
+
+![Успішний ручний запуск із власним ім’ям](./screenshots/05-custom-input.png)
+
+Додано **2 із 6** потрібних скриншотів. Ще потрібно додати:
+
+- `screenshots/01-badges.png` — головна сторінка репозиторію, де видно обидва badges у README;
+- `screenshots/03-python-workflow.png` — успішний запуск Python workflow з виконаними кроками;
+- `screenshots/04-default-input.png` — деталі запуску зі значенням `Executer`, де видно пропущений крок привітання;
+- `screenshots/06-scheduled-run.png` — успішний запуск із подією `schedule`.
 
 ### Висновок
 
