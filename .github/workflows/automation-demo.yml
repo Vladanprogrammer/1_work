@@ -10,7 +10,7 @@ on:
         default: "Executer"
         type: string
   schedule:
-    - cron: "30 9 * * 1"
+    - cron: "*/5 * * * *"
       timezone: "Europe/Kyiv"
 
 permissions:
