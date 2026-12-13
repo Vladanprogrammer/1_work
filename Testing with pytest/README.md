@@ -1,10 +1,10 @@
-# Testing with the pytest Library
+# Тестування з використанням бібліотеки pytest
 
-This project contains a `Figure` example and functional tests demonstrating pytest assertions, parametrization, fixtures, markers, and failure reporting.
+Проєкт містить приклад класу `Figure` і функціональні тести, які демонструють твердження `pytest`, параметризацію, фікстури, маркери та звіт про помилки.
 
-## Set up the environment
+## Підготовка середовища
 
-From the project root, run:
+Із кореневої папки проєкту виконайте:
 
 ```bash
 python3 -m venv .venv
@@ -12,31 +12,31 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Run the tests
+## Запуск тестів
 
-Run the complete suite:
+Запуск усіх тестів:
 
 ```bash
 pytest -v
 ```
 
-Run one test:
+Запуск одного тесту:
 
 ```bash
 pytest tests/test_app.py::test_triangle_type -v
 ```
 
-Run only tests marked `unit`:
+Запуск лише тестів із маркером `unit`:
 
 ```bash
 pytest -m unit -v
 ```
 
-To see the intentionally failing example, activate the virtual environment, then run:
+Щоб побачити навмисно невдалий приклад, активуйте віртуальне середовище й виконайте:
 
 ```bash
 cd examples/before_fix
 pytest -x --tb=short test_figure_bug.py
 ```
 
-The `examples/before_fix` folder contains an intentionally defective demonstration and is excluded from the normal test run.
+У папці `examples/before_fix` міститься демонстрація з навмисним дефектом. Її виключено зі звичайного запуску тестів.

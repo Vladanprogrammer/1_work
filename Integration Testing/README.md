@@ -1,15 +1,15 @@
-# Integration Testing with Flask, SQLite, and JSON
+# Інтеграційне тестування з Flask, SQLite та JSON
 
-This project demonstrates an integration-tested task service. A Flask HTTP endpoint stores tasks in SQLite and writes the current task list to a JSON export. Tests use Flask's test client and a separate `tmp_path` database and export file for each test; they do not use mocks for the database or filesystem.
+У проєкті створено сервіс завдань для інтеграційного тестування. Маршрути Flask зберігають завдання в SQLite і записують поточний список до JSON-файла. Тести використовують тестовий клієнт Flask і окремі тимчасові файли бази даних та експорту для кожного запуску. Базу даних і файлову систему не замінено mock-об’єктами.
 
-## Requirements
+## Вимоги
 
-- Python 3.10 or newer
-- `pip`
+- Python 3.10 або новіша версія;
+- `pip`.
 
-## Setup and test commands
+## Підготовка та запуск тестів
 
-From this directory, create and activate a virtual environment, install dependencies, and run the suite:
+У цій папці створіть і активуйте віртуальне середовище, встановіть залежності та запустіть увесь набір тестів:
 
 ```bash
 python3 -m venv .venv
@@ -18,28 +18,28 @@ python -m pip install -r requirements.txt
 python -m pytest -v
 ```
 
-To run one integration test:
+Щоб запустити один інтеграційний тест:
 
 ```bash
 python -m pytest tests/test_app.py::test_post_persists_task_in_sqlite_and_json -v
 ```
 
-To run the development server manually:
+Щоб вручну запустити сервер для розробки:
 
 ```bash
 flask --app 'src.app:create_app' run --debug
 ```
 
-The development server uses an `instance/` SQLite database and JSON export. The automated tests always use temporary locations instead.
+Сервер для розробки використовує базу SQLite і JSON-файл у папці `instance/`. Автоматичні тести працюють лише з тимчасовими файлами.
 
-## Routes
+## Маршрути
 
-| Method | Route | Behavior |
+| Метод | Маршрут | Призначення |
 | --- | --- | --- |
-| `GET` | `/tasks` | Returns all tasks and refreshes the JSON export; an empty database returns `200` with an empty list. |
-| `POST` | `/tasks` | Creates a task from a non-empty `title`; returns `201`, or `400` when the title is missing or invalid. |
-| `DELETE` | `/tasks/<task_id>` | Removes a task and refreshes the JSON export; returns `404` when the ID does not exist. |
+| `GET` | `/tasks` | Повертає всі завдання та оновлює JSON-файл. Для порожньої бази повертає `200` і порожній список. |
+| `POST` | `/tasks` | Створює завдання з непорожнім полем `title`. Повертає `201`, а за відсутності або некоректності назви — `400`. |
+| `DELETE` | `/tasks/<task_id>` | Видаляє завдання й оновлює JSON-файл. Якщо такого ідентифікатора немає, повертає `404`. |
 
-## Integration coverage
+## Що перевіряють інтеграційні тести
 
-The tests check HTTP status codes and JSON bodies, the SQLite schema and stored rows, task ordering, JSON export contents, empty exports, and replacement of a malformed export file. The deletion test checks the HTTP response and verifies that the same task is absent from both SQLite and JSON.
+Тести перевіряють HTTP-статуси й JSON-відповіді, схему SQLite та збережені рядки, порядок завдань, вміст JSON-файла, порожній експорт і заміну пошкодженого файла. Тест видалення перевіряє HTTP-відповідь і підтверджує, що завдання зникло і з SQLite, і з JSON.
