@@ -38,9 +38,11 @@
 
 ![Список workflow та ручних запусків у GitHub Actions](./screenshots/02-workflows-list.png)
 
+![Успішний запуск Python workflow](./screenshots/03-python-workflow.png)
+
 ![Успішний ручний запуск із власним ім’ям](./screenshots/05-custom-input.png)
 
-Додано **2 із 6** потрібних скриншотів. Ще потрібно додати:
+Додано **3 із 6** потрібних скриншотів. Ще потрібно додати:
 
 - `screenshots/01-badges.png` — головна сторінка репозиторію, де видно обидва badges у README;
 - `screenshots/03-python-workflow.png` — успішний запуск Python workflow з виконаними кроками;
