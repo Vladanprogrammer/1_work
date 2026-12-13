@@ -56,9 +56,7 @@ The malformed-file test starts with invalid JSON and calls the export function. 
 
 ![Pytest integration suite](./screenshots/01-pytest-suite.png)
 
-The second screenshot is still needed:
-
-- `screenshots/02-integration-checks.png` — the persistence test showing its HTTP response, SQLite row, and JSON export assertions.
+![HTTP, SQLite, and JSON integration checks](./screenshots/02-integration-checks.png)
 
 ### Conclusion
 
