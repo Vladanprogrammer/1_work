@@ -1,0 +1,31 @@
+name: Code Coverage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Code Coverage/**"
+      - ".github/workflows/code-coverage.yml"
+  pull_request:
+    paths:
+      - "Code Coverage/**"
+      - ".github/workflows/code-coverage.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install coverage tools
+        run: python -m pip install -r "Code Coverage/requirements.txt"
+      - name: Run tests with branch coverage threshold
+        run: |
+          cd "Code Coverage"
+          python -m pytest --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=90 -v

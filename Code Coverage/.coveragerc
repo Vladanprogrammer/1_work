@@ -1,0 +1,11 @@
+[run]
+source = src
+branch = true
+
+[report]
+omit =
+    */tests/*
+    test_*.py
+    */__init__.py
+    */.venv/*
+skip_empty = true
