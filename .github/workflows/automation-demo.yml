@@ -11,7 +11,7 @@ on:
         type: string
   schedule:
     - cron: "*/5 * * * *"
-      timezone: "Europe/Kyiv"
+        timezone: "Europe/Kyiv"
 
 permissions:
   contents: read
